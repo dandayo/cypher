@@ -1,7 +1,7 @@
 package main
 
 func encrypt_reverse(s string) string {
-	var result string 
+	var message string 
 
 	for _, r:= range s {
 		
@@ -12,9 +12,9 @@ func encrypt_reverse(s string) string {
 			r = ('Z' - rune(r)) + 'A'
 		}
 		
-		result += string(r)
+		message += string(r)
 	}
-		return result	
+		return message	
 }
 
 func decrypt_reverse(s string) string {
@@ -33,4 +33,3 @@ func decrypt_reverse(s string) string {
 	}
 		return result	
 }
-

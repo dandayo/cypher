@@ -15,13 +15,13 @@ func Input() string {
 
 	var toEncrypt bool
 	var encoding string = ""
+	var Select string = ""
 	var message string = ""
 
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
 
 	encoding += scanner.Text()
-
 
 	switch encoding {
 		case "1" : 
@@ -43,24 +43,32 @@ func Input() string {
 		fmt.Println("1. ROT13.")
 		fmt.Println("2. Reverse.")
 		fmt.Println("3. SomethingElse.")
-		fmt.Println("\n")
 
 
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
 
-	message += scanner.Text()
+	Select = scanner.Text()
 
-		switch message {
+		
+		switch Select {
 		case "1" : 
 			if toEncrypt == true {
-				encrypt_rot13(message)
+					scanner := bufio.NewScanner(os.Stdin)
+					scanner.Scan()
+					message += encrypt_rot13(scanner.Text())
+					fmt.Println("\n")
 			} else {
-				decrypt_rot13(message)
+					scanner := bufio.NewScanner(os.Stdin)
+					scanner.Scan()
+					message += decrypt_rot13(scanner.Text())
+					fmt.Println("\n")
 			}
 		case "2" :
 			if toEncrypt == true {
-				encrypt_reverse(message)
+					scanner := bufio.NewScanner(os.Stdin)
+					scanner.Scan()
+					encrypt_reverse(scanner.Text())
 			} else {
 				 decrypt_reverse(message)
 			}
@@ -71,6 +79,41 @@ func Input() string {
 		break
 
 	}
-
+	fmt.Println("Decrypted message using reverse:")
+	fmt.Println(message)
 	return message
+}
+
+func encrypt_rot13(s string) string {
+	
+	var result string
+	for _, r:= range s {
+		
+		if r >= 'a' && r <= 'z' {
+			r = 'a' + (r - 'a' + 13)%26
+		
+		} else if r >= 'A' && r <= 'Z' {
+			r = 'A' + (r - 'A' + 13)%26
+		}
+		
+		result += string(r)
+	}
+		return result		
+}
+
+func decrypt_rot13(s string) string {
+	
+	var result string
+	for _, r:= range s {
+		
+		if r >= 'a' && r <= 'z' {
+			r = 'a' + (r - 'a' + 13)%26
+		
+		} else if r >= 'A' && r <= 'Z' {
+			r = 'A' + (r - 'A' + 13)%26
+		}
+		
+		result += string(r)
+	}
+		return result		
 }
