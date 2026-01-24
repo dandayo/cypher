@@ -15,7 +15,7 @@ func generate_c(n int) int {
 	
 
 
-func encrypt_c(s string, shift int) string {
+func decrypt_c(s string, shift int) string {
 	
 	var result string
 	for _, r:= range s {
@@ -33,6 +33,6 @@ func encrypt_c(s string, shift int) string {
 }
 
 func main() {
-	fmt.Println(encrypt_c("Khoor zruog", 3))
+	fmt.Println(decrypt_c("Khoor zruog", 3))
 }
 
