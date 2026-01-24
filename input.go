@@ -49,9 +49,9 @@ func Input() string {
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
 
-	cypher += scanner.Text()
+	message += scanner.Text()
 
-		switch cypher {
+		switch message {
 		case "1" : 
 			if toEncrypt == true {
 				encrypt_rot13(message)
