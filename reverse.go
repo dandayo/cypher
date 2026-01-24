@@ -1,3 +1,5 @@
+package main
+
 func encrypt_reverse(s string) string {
 	var result string 
 
@@ -15,7 +17,7 @@ func encrypt_reverse(s string) string {
 		return result	
 }
 
-func encrypt_reverse(s string) string {
+func decrypt_reverse(s string) string {
 	var result string 
 
 	for _, r:= range s {

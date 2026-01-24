@@ -8,41 +8,69 @@ import (
 
 )
 
-func ChooseCypher() {
-	
-			fmt.Println("\n")
-			fmt.Println("1. ROT13.")
-			fmt.Println("2. Reverse.")
-			fmt.Println("3. SomethingElse.")
-			fmt.Println("\n")
-
-
-}
-
 func Input() string {
 	fmt.Println("Select operation (1/2): ")
+	fmt.Println("1. Encrypt.")
+	fmt.Println("2. Decrypt.")
 
-	var s string = ""
-	var option string
+	var toEncrypt bool
+	var encoding string = ""
+	var message string = ""
 
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
 
-	s += scanner.Text()
+	encoding += scanner.Text()
 
-	switch s {
+
+	switch encoding {
 		case "1" : 
 
-			ChooseCypher()
+			toEncrypt = true
 			
 		case "2" :
 
-			ChooseCypher()
+			toEncrypt = false
 
 		default : 
 			fmt.Println("Try again!")
 	}
-	
-	return option
 
+
+	for encoding == "1" || encoding == "2" {
+	
+		fmt.Println("\n")
+		fmt.Println("1. ROT13.")
+		fmt.Println("2. Reverse.")
+		fmt.Println("3. SomethingElse.")
+		fmt.Println("\n")
+
+
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Scan()
+
+	cypher += scanner.Text()
+
+		switch cypher {
+		case "1" : 
+			if toEncrypt == true {
+				encrypt_rot13(message)
+			} else {
+				decrypt_rot13(message)
+			}
+		case "2" :
+			if toEncrypt == true {
+				encrypt_reverse(message)
+			} else {
+				 decrypt_reverse(message)
+			}
+		default : 
+			fmt.Println("Try again!")
+		}
+
+		break
+
+	}
+
+	return message
 }

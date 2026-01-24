@@ -1,3 +1,7 @@
+package main
+
+
+
 func encrypt_rot13(s string) string {
 	
 	var result string
