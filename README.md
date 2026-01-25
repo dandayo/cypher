@@ -65,5 +65,5 @@ The PIN is converted into a shift value using:
 ```
 shift = (PIN % 25) + 1
 ```
-This ensures the shift is always between 1 and 25.
+>This ensures the shift is always between 1 and 25.
 The same PIN must be used for decryption.
