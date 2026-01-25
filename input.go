@@ -47,18 +47,19 @@ func Input() string {
 
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
-
 	Select = scanner.Text()
 
 		
 		switch Select {
 		case "1" : 
 			if toEncrypt == true {
+					fmt.Println("Enter your message:")
 					scanner := bufio.NewScanner(os.Stdin)
 					scanner.Scan()
 					message += encrypt_rot13(scanner.Text())
 					fmt.Println("\n")
 			} else {
+					fmt.Println("Decrypted message using reverse:")
 					scanner := bufio.NewScanner(os.Stdin)
 					scanner.Scan()
 					message += decrypt_rot13(scanner.Text())
