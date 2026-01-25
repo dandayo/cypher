@@ -17,7 +17,6 @@ go run main.go
 ### Example of usage
 
 ```
-go run *go
 Welcome to the Cypher Tool!
 
 Select operation (1/2):
