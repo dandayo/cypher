@@ -6,9 +6,9 @@ import (
 	"bufio"
 	"os"
 	"strings"
+	"strconv"
 
 )
-
 
 func getInput() string{
  	reader := bufio.NewReader(os.Stdin)
@@ -18,99 +18,90 @@ func getInput() string{
 	return input
 }
 
-
-
-func Input() string {
-	fmt.Println("Select operation (1/2): ")
-	fmt.Println("1. Encrypt.")
-	fmt.Println("2. Decrypt.")
-
+func toEncrypt() bool{
+	fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
 	var toEncrypt bool
-	var message string
+	var mistake bool
 
 	isncrypt := getInput()
-	fmt.Println(isncrypt)
 
 	switch isncrypt {
 		case "1" :
-
 			toEncrypt = true
+			mistake = false
 
 		case "2" :
-
 			toEncrypt = false
+			mistake = false
 
 		default :
-			fmt.Println("Try again!")
+			mistake = true
 	}
+	if mistake == true{
+		fmt.Println("Try again!")
+	}
+	return toEncrypt
+}
 
 
+func encoding() string{
 
-	for isncrypt == "1" || isncrypt == "2" {
+	var encoding string =""
 
-		fmt.Println("\n")
-		fmt.Println("1. ROT13")
-		fmt.Println("2. Reverse")
-		fmt.Println("3. Caesar")
+	toEncrypt := toEncrypt()
+	for toEncrypt == true || toEncrypt == false {
 
-
-
-
-	/*fmt.Printf("Enter your message here:")
-	message := bufio.NewReader(os.Stdin)
-	message.Read()*/
+	fmt.Print("\n1. ROT13\n2. Reverse\n3. Caesar\n")
 
 	way := getInput()
 
 		switch way {
 		case "1" :
 			if toEncrypt == true {
-					encrypt_rot13(getInput())
-					fmt.Println("\n")
+				fmt.Println("\nEnter the message:")
+				fmt.Println(encrypt_rot13(getInput()))
 			} else {
-				decrypt_rot13(getInput())
-				fmt.Println("\n")
+				fmt.Println("\nEnter the message:")
+				fmt.Println(decrypt_rot13(getInput()))
+
 			}
 		case "2" :
 			if toEncrypt == true {
-					scanner := bufio.NewScanner(os.Stdin)
-					scanner.Scan()
-					message += encrypt_reverse(scanner.Text())
-					fmt.Println("\n")
+					fmt.Println("\nEnter the message:")
+					fmt.Println(encrypt_reverse(getInput()))
+
 			} else {
-				 	scanner := bufio.NewScanner(os.Stdin)
-					scanner.Scan()
-					message += decrypt_reverse(scanner.Text())
-					fmt.Println("\n")
+				fmt.Println("\nEnter the message:")
+				fmt.Println(decrypt_reverse(getInput()))
+
 			}
-
-		/*case "3" :
+		case "3" :
 			if toEncrypt == true {
-					scanner := bufio.NewScanner(os.Stdin)
-					scanner.Scan()
-					message += encrypt_c(scanner.Text())
-					fmt.Println("\n")
+					fmt.Println("\nEnter the message:")
+					fmt.Println(encrypt_c(getInput()))
 			} else {
-				 	scanner := bufio.NewScanner(os.Stdin)
-					scanner.Scan()
-					message += decrypt_c(scanner.Text())
-					fmt.Println("\n")
-			} */
+					fmt.Println("\nEnter the message:")
+					fmt.Println(decrypt_c(getInput()))
 
+			}
 		default :
-			fmt.Println("Try again!")
+			fmt.Println("\nTry again!")
 		}
-
 		break
-
 	}
-	fmt.Println("Decrypted message using reverse:")
-	fmt.Println(message)
+	return encoding
+}
+
+
+func Input() string {
+
+	var message string
+	encoding()
+
 	return message
 }
 
 // Encryption / decryption functions:
-
 func encrypt_rot13(s string) string {
 
 	var result string
@@ -125,6 +116,7 @@ func encrypt_rot13(s string) string {
 
 		result += string(r)
 	}
+		fmt.Println("Decrypted message using reverse:")
 		return result
 }
 
@@ -142,6 +134,7 @@ func decrypt_rot13(s string) string {
 
 		result += string(r)
 	}
+		fmt.Println("Decrypted message using reverse:")
 		return result
 }
 
@@ -159,6 +152,7 @@ func encrypt_reverse(s string) string {
 
 		message += string(r)
 	}
+		fmt.Println("Decrypted message using reverse:")
 		return message
 }
 
@@ -176,5 +170,77 @@ func decrypt_reverse(s string) string {
 
 		result += string(r)
 	}
+		fmt.Println("Decrypted message using reverse:")
+		return result
+}
+
+func encrypt_c(s string) string {
+
+	var result string
+	var shift int
+
+	// PIN creation
+	reader := bufio.NewReader(os.Stdin)
+	fmt.Print("Enter digit PIN to encrypt your message:\n")
+	pinStr, _ := reader.ReadString('\n')
+	pinStr = strings.TrimSpace(pinStr)
+
+	pin, err := strconv.Atoi(pinStr)
+	if err != nil {
+		fmt.Println("PIN must be a number")
+		return ""}
+
+	// Defining the shift for the encryption
+	shift = pin % 25 + 1
+		fmt.Print(pin)
+	fmt.Print(s)
+	// Encryption
+	for _, r:= range s {
+
+		if r >= 'a' && r <= 'z' {
+			r = 'a' + (r - 'a' + rune(shift))%26
+
+		} else if r >= 'A' && r <= 'Z' {
+			r = 'A' + (r - 'A' + rune(shift))%26
+		}
+
+		result += string(r)
+	}
+	fmt.Println("Decrypted message using reverse:")
+		return result
+}
+
+func decrypt_c(s string) string {
+
+	var result string
+	var shift int
+
+	// Asking for PIN
+	reader := bufio.NewReader(os.Stdin)
+	fmt.Print("Enter digit PIN to decrypt your message:\n")
+	pinStr, _ := reader.ReadString('\n')
+	pinStr = strings.TrimSpace(pinStr)
+
+	pin, err := strconv.Atoi(pinStr)
+	if err != nil {
+		fmt.Println("PIN must be a number")
+		return ""}
+
+	// Defining the shift for the encryption
+	shift = pin % 25 + 1
+
+	// Decryption
+	for _, r:= range s {
+
+		if r >= 'a' && r <= 'z' {
+			r = 'a' + (r - 'a' - rune(shift)+26)%26
+
+		} else if r >= 'A' && r <= 'Z' {
+			r = 'A' + (r - 'A' - rune(shift)+26)%26
+		}
+
+		result += string(r)
+	}
+	fmt.Println("Decrypted message using reverse:")
 		return result
 }
