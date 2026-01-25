@@ -61,28 +61,22 @@ func toEncrypt() bool{
 
 
 func Message() string {
-	var message string = ""
+
 	fmt.Print("\nSelect cypher (1/2/3):\n1. ROT13\n2. Reverse\n3. Caesar\n")
 
 	way := Input()
-	toEncrypt := toEncrypt()
 
 	if way == ""  {
 			fmt.Println("Empty input.\nTry again!")
 			Input()
-	} else if (way == "1" || way == "2" || way == "3"){
-			encoding(toEncrypt, way)
 	} else {
 		for  (way != "1"  && way != "2") {
 			fmt.Print("Invalid input.\nTry again!\n")
 			fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
 			way = Input()
-			if (way == "1" || way == "2" || way == "3" ) {
-				encoding(toEncrypt, way)
-			}
 		}
 	}
-	return message
+	return way
 }
 
 
@@ -98,45 +92,43 @@ func encoding(toEncrypt bool, way string) string{
 				case "1" :
 					if toEncrypt == true {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(encrypt_rot13(Input()))
+						return encrypt_rot13(Input())
 					} else {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(decrypt_rot13(Input()))
+						return decrypt_rot13(Input())
 
 					}
 				case "2" :
 					if toEncrypt == true {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(encrypt_reverse(Input()))
+							return encrypt_reverse(Input())
 
 					} else {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(decrypt_reverse(Input()))
+						return decrypt_reverse(Input())
 
 					}
 				case "3" :
 					if toEncrypt == true {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(encrypt_c(Input()))
+							return encrypt_c(Input())
 					} else {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(decrypt_c(Input()))
+							return decrypt_c(Input())
 
 				}
 }
-	fmt.Println(way)
-	return way
+	return ""
 }
 
 
 
 
-func getInput() ( string, bool ){
-	var message string
-
-	encoding(toEncrypt())
-	Message()
-	return message
+func getInput() (toEncrypt bool, encodingType string, message string) {
+	toEncrypt = toEncrypt()
+	encodingType = Message()
+	message = encoding(toEncrypt, encodingType)
+	return
 }
 
 
