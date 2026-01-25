@@ -67,12 +67,14 @@ func Message() string {
 	way := Input()
 
 	if way == ""  {
+		for way == "" {
 			fmt.Println("Empty input.\nTry again!")
-			Input()
+			Input() 
+		}
 	} else {
-		for  (way != "1"  && way != "2") {
+		for  (way != "1"  && way != "2" && way != "3") {
 			fmt.Print("Invalid input.\nTry again!\n")
-			fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
+			fmt.Print("\nSelect cypher (1/2/3):\n1. ROT13\n2. Reverse\n3. Caesar\n")
 			way = Input()
 		}
 	}
@@ -125,10 +127,14 @@ func encoding(toEncrypt bool, way string) string{
 
 
 func getInput() (toEncrypt bool, encodingType string, message string) {
-	toEncrypt = toEncrypt()
+	toEncrypt = getToEncrypt()
 	encodingType = Message()
 	message = encoding(toEncrypt, encodingType)
 	return
+}
+
+func getToEncrypt() bool {
+	return toEncrypt()
 }
 
 
@@ -211,26 +217,23 @@ func encrypt_c(s string) string {
 
 	var result string
 	var shift int
+	var pin int
+	var err error
 
 	// PIN creation
 	fmt.Print("\nEnter digit PIN to encrypt your message:\n")
-	pinStr := getInput()
+	pinStr := Input()
 
 	pin, err = strconv.Atoi(pinStr)
 	for err != nil {
 		fmt.Println("\nPIN must be a number")
 		fmt.Print("\nEnter digit PIN to decrypt your message:\n")
-		pinStr = getInput()
+		pinStr := Input()
 		pin, err = strconv.Atoi(pinStr)
 	}
 
 	// Defining the shift for the encryption
 	shift = pin % 25 + 1
-<<<<<<< HEAD
-
-=======
-
->>>>>>> 65e5648 (Update functions)
 	// Encryption
 	for _, r:= range s {
 
