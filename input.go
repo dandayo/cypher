@@ -10,7 +10,7 @@ import (
 
 )
 
-func getInput() string{
+func Input() string{
  	reader := bufio.NewReader(os.Stdin)
 	input, _ := reader.ReadString('\n')
 	input = strings.TrimSpace(input)
@@ -23,14 +23,14 @@ func toEncrypt() bool{
 
 	var toEncrypt bool
 
-	isncrypt := getInput()
+	isncrypt := Input()
 
 	if isncrypt == "" {
 		for  isncrypt == ""  {
 			fmt.Print("Empty input.\nTry again!\n")
 			fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
-			isncrypt = getInput()
-			if (isncrypt == "1" || isncrypt == "2") {
+			isncrypt = Input()
+			if (isncrypt != "") {
 				break
 			}
 		}
@@ -46,7 +46,7 @@ func toEncrypt() bool{
 				for  (isncrypt != "1"  && isncrypt != "2") {
 					fmt.Print("Invalid input.\nTry again!\n")
 					fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
-					isncrypt = getInput()
+					isncrypt = Input()
 					if (isncrypt == "1" || isncrypt == "2") {
 						break
 					}
@@ -58,70 +58,87 @@ func toEncrypt() bool{
 }
 
 
-func encoding() string{
 
 
-	var encoding string =""
-
-	toEncrypt := toEncrypt()
-
+func Message() string {
+	var message string = ""
 	fmt.Print("\nSelect cypher (1/2/3):\n1. ROT13\n2. Reverse\n3. Caesar\n")
 
-	way := getInput()
+	way := Input()
+	toEncrypt := toEncrypt()
 
 	if way == ""  {
-		fmt.Println("Empty input.\nTry again!")
-		getInput()
+			fmt.Println("Empty input.\nTry again!")
+			Input()
 	} else if (way == "1" || way == "2" || way == "3"){
-		switch way {
+			encoding(toEncrypt, way)
+	} else {
+		for  (way != "1"  && way != "2") {
+			fmt.Print("Invalid input.\nTry again!\n")
+			fmt.Print("\nSelect operation (1/2): \n1. Encrypt\n2. Decrypt\n")
+			way = Input()
+			if (way == "1" || way == "2" || way == "3" ) {
+				encoding(toEncrypt, way)
+			}
+		}
+	}
+	return message
+}
 
+
+
+
+
+
+
+func encoding(toEncrypt bool, way string) string{
+
+
+	switch way {
 				case "1" :
 					if toEncrypt == true {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(encrypt_rot13(getInput()))
+						fmt.Println(encrypt_rot13(Input()))
 					} else {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(decrypt_rot13(getInput()))
+						fmt.Println(decrypt_rot13(Input()))
 
 					}
 				case "2" :
 					if toEncrypt == true {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(encrypt_reverse(getInput()))
+							fmt.Println(encrypt_reverse(Input()))
 
 					} else {
 						fmt.Println("\nEnter the message:")
-						fmt.Println(decrypt_reverse(getInput()))
+						fmt.Println(decrypt_reverse(Input()))
 
 					}
 				case "3" :
 					if toEncrypt == true {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(encrypt_c(getInput()))
+							fmt.Println(encrypt_c(Input()))
 					} else {
 							fmt.Println("\nEnter the message:")
-							fmt.Println(decrypt_c(getInput()))
+							fmt.Println(decrypt_c(Input()))
 
-					}
-				default :
-					fmt.Println("Invalid input.\nTry again!")
-					getInput()
 				}
-		}
-
-		return encoding
-
+}
+	fmt.Println(way)
+	return way
 }
 
 
-func Input() string {
 
+
+func getInput() ( string, bool ){
 	var message string
 
-	encoding()
-
+	encoding(toEncrypt())
+	Message()
 	return message
 }
+
 
 // Encryption / decryption functions:
 func encrypt_rot13(s string) string {
@@ -217,7 +234,11 @@ func encrypt_c(s string) string {
 
 	// Defining the shift for the encryption
 	shift = pin % 25 + 1
-	
+<<<<<<< HEAD
+
+=======
+
+>>>>>>> 65e5648 (Update functions)
 	// Encryption
 	for _, r:= range s {
 
