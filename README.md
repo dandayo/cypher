@@ -32,8 +32,10 @@ Select cypher (1/2/3):
 
 Enter the message:
 Hello
+
 Enter digit PIN to encrypt your message:
 3
+
 Decrypted message using reverse:
 Lipps
 ```

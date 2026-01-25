@@ -204,18 +204,20 @@ func encrypt_c(s string) string {
 	var shift int
 
 	// PIN creation
-	reader := bufio.NewReader(os.Stdin)
 	fmt.Print("\nEnter digit PIN to encrypt your message:\n")
-	pinStr, _ := reader.ReadString('\n')
-	pinStr = strings.TrimSpace(pinStr)
+	pinStr := getInput()
 
-	pin, err := strconv.Atoi(pinStr)
-	if err != nil {
+	pin, err = strconv.Atoi(pinStr)
+	for err != nil {
 		fmt.Println("\nPIN must be a number")
-		return ""}
+		fmt.Print("\nEnter digit PIN to decrypt your message:\n")
+		pinStr = getInput()
+		pin, err = strconv.Atoi(pinStr)
+	}
 
 	// Defining the shift for the encryption
 	shift = pin % 25 + 1
+	
 	// Encryption
 	for _, r:= range s {
 
@@ -228,7 +230,7 @@ func encrypt_c(s string) string {
 
 		result += string(r)
 	}
-	fmt.Println("\nDecrypted message using reverse:")
+	fmt.Println("\nDecrypted message using Caesar:")
 		return result
 }
 
@@ -236,33 +238,37 @@ func decrypt_c(s string) string {
 
 	var result string
 	var shift int
+	var pin int
+	var err error
 
 	// Asking for PIN
-	reader := bufio.NewReader(os.Stdin)
 	fmt.Print("\nEnter digit PIN to decrypt your message:\n")
-	pinStr, _ := reader.ReadString('\n')
-	pinStr = strings.TrimSpace(pinStr)
+	pinStr := getInput()
 
-	pin, err := strconv.Atoi(pinStr)
-	if err != nil {
+	pin, err = strconv.Atoi(pinStr)
+	for err != nil {
 		fmt.Println("\nPIN must be a number")
-		return ""}
+		fmt.Print("\nEnter digit PIN to decrypt your message:\n")
+		pinStr = getInput()
+		pin, err = strconv.Atoi(pinStr)
+	}
 
 	// Defining the shift for the encryption
 	shift = pin % 25 + 1
 
 	// Decryption
-	for _, r:= range s {
+	for _, r := range s {
 
 		if r >= 'a' && r <= 'z' {
-			r = 'a' + (r - 'a' - rune(shift)+26)%26
+			r = 'a' + (r-'a'-rune(shift)+26)%26
 
 		} else if r >= 'A' && r <= 'Z' {
-			r = 'A' + (r - 'A' - rune(shift)+26)%26
+			r = 'A' + (r-'A'-rune(shift)+26)%26
 		}
 
 		result += string(r)
 	}
-	fmt.Println("\nDecrypted message using reverse:")
-		return result
+
+	fmt.Println("\nDecrypted message using Caesar:")
+	return result
 }
