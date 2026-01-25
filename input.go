@@ -264,13 +264,13 @@ func decrypt_c(s string) string {
 
 	// Asking for PIN
 	fmt.Print("\nEnter digit PIN to decrypt your message:\n")
-	pinStr := getInput()
+	pinStr := Input()
 
 	pin, err = strconv.Atoi(pinStr)
 	for err != nil {
 		fmt.Println("\nPIN must be a number")
 		fmt.Print("\nEnter digit PIN to decrypt your message:\n")
-		pinStr = getInput()
+		pinStr = Input()
 		pin, err = strconv.Atoi(pinStr)
 	}
 
