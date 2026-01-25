@@ -39,6 +39,7 @@ func toEncrypt() bool{
 	}
 	if mistake == true{
 		fmt.Println("Try again!")
+		getInput()
 	}
 	return toEncrypt
 }
