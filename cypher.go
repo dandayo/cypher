@@ -8,6 +8,6 @@ import (
 
 func main() {
 	fmt.Println("Welcome to the Cypher Tool!")
-	_, _, message := getInput()
+	message := getInput()
 	fmt.Println(message)
 }
