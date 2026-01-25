@@ -139,7 +139,7 @@ func encrypt_rot13(s string) string {
 		result += string(r)
 	}
 
-		fmt.Println("Decrypted message using reverse:")
+		fmt.Println("\nDecrypted message using reverse:")
 		return result
 
 }
@@ -158,7 +158,7 @@ func decrypt_rot13(s string) string {
 
 		result += string(r)
 	}
-		fmt.Println("Decrypted message using reverse:")
+		fmt.Println("\nDecrypted message using reverse:")
 		return result
 }
 
@@ -176,7 +176,7 @@ func encrypt_reverse(s string) string {
 
 		message += string(r)
 	}
-		fmt.Println("Decrypted message using reverse:")
+		fmt.Println("\nDecrypted message using reverse:")
 		return message
 }
 
@@ -194,7 +194,7 @@ func decrypt_reverse(s string) string {
 
 		result += string(r)
 	}
-		fmt.Println("Decrypted message using reverse:")
+		fmt.Println("\nDecrypted message using reverse:")
 		return result
 }
 
@@ -205,13 +205,13 @@ func encrypt_c(s string) string {
 
 	// PIN creation
 	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("Enter digit PIN to encrypt your message:\n")
+	fmt.Print("\nEnter digit PIN to encrypt your message:\n")
 	pinStr, _ := reader.ReadString('\n')
 	pinStr = strings.TrimSpace(pinStr)
 
 	pin, err := strconv.Atoi(pinStr)
 	if err != nil {
-		fmt.Println("PIN must be a number")
+		fmt.Println("\nPIN must be a number")
 		return ""}
 
 	// Defining the shift for the encryption
@@ -228,7 +228,7 @@ func encrypt_c(s string) string {
 
 		result += string(r)
 	}
-	fmt.Println("Decrypted message using reverse:")
+	fmt.Println("\nDecrypted message using reverse:")
 		return result
 }
 
@@ -239,13 +239,13 @@ func decrypt_c(s string) string {
 
 	// Asking for PIN
 	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("Enter digit PIN to decrypt your message:\n")
+	fmt.Print("\nEnter digit PIN to decrypt your message:\n")
 	pinStr, _ := reader.ReadString('\n')
 	pinStr = strings.TrimSpace(pinStr)
 
 	pin, err := strconv.Atoi(pinStr)
 	if err != nil {
-		fmt.Println("PIN must be a number")
+		fmt.Println("\nPIN must be a number")
 		return ""}
 
 	// Defining the shift for the encryption
@@ -263,6 +263,6 @@ func decrypt_c(s string) string {
 
 		result += string(r)
 	}
-	fmt.Println("Decrypted message using reverse:")
+	fmt.Println("\nDecrypted message using reverse:")
 		return result
 }
