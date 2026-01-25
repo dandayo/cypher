@@ -5,7 +5,6 @@
 Cypher Tool is a simple command-line application written in Go that allows users to encrypt and decrypt messages using different ciphers.
 The tool interacts with the user through the terminal, validates input, and keeps non-alphabet characters unchanged.
 
----
 
 ## Usage
 
