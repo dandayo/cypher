@@ -306,8 +306,3 @@ func decrypt_c(s string) string {
 	fmt.Println("\nDecrypted message using Caesar:")
 	return result
 }
-ring(r)
-	}
-	fmt.Println("\nDecrypted message using Caesar:")
-	return result
-}
