@@ -101,7 +101,7 @@ func encoding(toEncrypt bool, way string) string{
 				case "1" :
 					if toEncrypt == true {
 						fmt.Println("\nEnter the message:")
-						return encrypt_rot13(Input())
+						answer += encrypt_rot13(Input())
 					} else {
 						fmt.Println("\nEnter the message:")
 						answer += decrypt_rot13(Input())
