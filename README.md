@@ -11,7 +11,7 @@ The tool interacts with the user through the terminal, validates input, and keep
 Run the program:
 
 ```bash  
-go run main.go
+go run cyphertool.go
 ```
 
 ### Example of usage
