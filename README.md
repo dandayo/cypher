@@ -8,10 +8,16 @@ The tool interacts with the user through the terminal, validates input, and keep
 
 ## Usage
 
+Build the program:
+
+```bash  
+go build -o cyphertool cyphertool.go
+```
+
 Run the program:
 
 ```bash  
-go run cyphertool.go
+./cyphertool
 ```
 
 ### Example of usage
@@ -64,6 +70,12 @@ A → Z
 ### 3. Caesar Cipher (PIN-based) 
 The user provides a numeric PIN.
 The PIN is converted into a shift value using:
+```
+shift = (PIN % 25) + 1
+```
+>This ensures the shift is always between 1 and 26.
+The same PIN must be used for decryption.
+
 ```
 shift = (PIN % 25) + 1
 ```
